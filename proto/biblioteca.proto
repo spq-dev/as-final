@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package biblioteca;
+
+// Micro C: gestión de socios de la biblioteca.
+service SociosService {
+  rpc GetSocio (GetSocioRequest) returns (SocioReply);
+  rpc AutorizarPrestamo (AutorizarPrestamoRequest) returns (AutorizarPrestamoReply);
+  rpc RegistrarDevolucion (RegistrarDevolucionRequest) returns (OperacionReply);
+}
+
+message Socio {
+  int64 id = 1;
+  string nombre = 2;
+  string email = 3;
+  bool activo = 4;
+  int32 prestamos_activos = 5;
+  int32 max_prestamos = 6;
+}
+
+message GetSocioRequest {
+  int64 id = 1;
+}
+
+message SocioReply {
+  bool encontrado = 1;
+  Socio socio = 2;
+}
+
+message AutorizarPrestamoRequest {
+  int64 socio_id = 1;
+}
+
+message AutorizarPrestamoReply {
+  bool aprobado = 1;
+  string mensaje = 2;
+  Socio socio = 3;
+}
+
+message RegistrarDevolucionRequest {
+  int64 socio_id = 1;
+}
+
+message OperacionReply {
+  bool ok = 1;
+  string mensaje = 2;
+}
